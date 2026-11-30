@@ -1,0 +1,81 @@
+---
+// Flor botânica. Usa a ilustração final se existir em
+// public/ilustracoes/flores/{especie}-{fechada,aberta}.png; senão desenha a flor
+// paramétrica em SVG (placeholder). A abertura é a variável CSS --abrir (0 → 1).
+import { existe, u } from '../lib/site';
+
+export type Especie = 'ipe' | 'jasmim' | 'hortensia' | 'mandacaru' | 'botao' | 'margarida';
+interface Props {
+  especie?: Especie;
+  class?: string;
+  caule?: boolean;
+  abrir?: number; // abertura inicial
+  cor?: string; // traço
+  preenchimento?: string;
+  miolo?: string;
+  style?: string;
+  video?: boolean; // usa public/videos/flor-abrindo-{especie}.mp4 se existir
+}
+const { especie = 'ipe', class: classe = '', caule = false, abrir = 0, cor, preenchimento, miolo, style = '', video = false } = Astro.props;
+
+const forma: Record<Especie, { n: number; L: number; w: number; ponta: number; cor: string; fill: string; miolo: string; segunda?: { n: number; L: number; w: number } }> = {
+  ipe: { n: 5, L: 64, w: 34, ponta: 0.12, cor: '#9A86D1', fill: '#EE9DB0', miolo: '#F29A5C' },
+  jasmim: { n: 5, L: 70, w: 15, ponta: 0.02, cor: '#5FA777', fill: '#A9C4EC', miolo: '#F29A5C' },
+  hortensia: { n: 4, L: 52, w: 34, ponta: 0.3, cor: '#9A86D1', fill: '#A9C4EC', miolo: '#9A86D1', segunda: { n: 4, L: 34, w: 22 } },
+  mandacaru: { n: 12, L: 68, w: 11, ponta: 0.0, cor: '#5FA777', fill: '#F5F1EA', miolo: '#F29A5C', segunda: { n: 10, L: 46, w: 10 } },
+  botao: { n: 6, L: 66, w: 26, ponta: 0.08, cor: '#EE9DB0', fill: '#EE9DB0', miolo: '#F29A5C' },
+  margarida: { n: 8, L: 60, w: 13, ponta: 0.1, cor: '#EE9DB0', fill: '#EE9DB0', miolo: '#F29A5C' },
+};
+const f = forma[especie];
+const traco = cor ?? f.cor, fill = preenchimento ?? f.fill, centro = miolo ?? f.miolo;
+const petala = (L: number, w: number, ponta: number) =>
+  `M0 0C${(w * 0.9).toFixed(1)} ${(-L * 0.18).toFixed(1)} ${(w * 1.08).toFixed(1)} ${(-L * (0.78 - ponta)).toFixed(1)} 0 ${-L}C${(-w * 1.08).toFixed(1)} ${(-L * (0.78 - ponta)).toFixed(1)} ${(-w * 0.9).toFixed(1)} ${(-L * 0.18).toFixed(1)} 0 0Z`;
+const temVideo = video && existe(`videos/flor-abrindo-${especie}.mp4`);
+const temWebm = video && existe(`videos/flor-abrindo-${especie}.webm`);
+const final = existe(`ilustracoes/flores/${especie}-aberta.png`) && existe(`ilustracoes/flores/${especie}-fechada.png`);
+const camadas = [{ n: f.n, L: f.L, w: f.w, gira: 0 }, ...(f.segunda ? [{ ...f.segunda, gira: 180 / f.segunda.n }] : [])];
+---
+{temVideo ? (
+  <video class={`flor flor--video flor--${especie} ${classe}`} muted playsinline preload="none" aria-hidden="true" data-flor-video>
+    {temWebm && <source src={u(`videos/flor-abrindo-${especie}.webm`)} type="video/webm" />}
+    <source src={u(`videos/flor-abrindo-${especie}.mp4`)} type="video/mp4" />
+  </video>
+) : final ? (
+  <span class={`flor flor--img flor--${especie} ${classe}`} style={`--abrir:${abrir};${style}`} aria-hidden="true">
+    <img src={u(`ilustracoes/flores/${especie}-fechada.png`)} alt="" loading="lazy" decoding="async" />
+    <img src={u(`ilustracoes/flores/${especie}-aberta.png`)} alt="" loading="lazy" decoding="async" />
+  </span>
+) : (
+  <svg
+    class={`flor flor--${especie} ${classe}`}
+    style={`--abrir:${abrir};${style}`}
+    viewBox={caule ? '-100 -100 200 300' : '-100 -100 200 200'}
+    aria-hidden="true"
+    focusable="false"
+  >
+    {caule && (
+      <g class="flor__caule" fill="none" stroke="#5FA777" stroke-width="1.2" stroke-linecap="round">
+        <path class="flor__haste" d="M0 6C-6 60 10 120 -2 196" />
+        <path class="flor__folha" d="M-1 112C-34 96 -52 104 -64 124C-40 132 -20 128 -1 112Z" fill="#5FA777" fill-opacity=".14" />
+        <path class="flor__folha flor__folha--b" d="M2 150C30 132 52 138 62 156C40 166 20 164 2 150Z" fill="#5FA777" fill-opacity=".14" />
+      </g>
+    )}
+    {camadas.map((c, k) => (
+      <g class={`flor__camada flor__camada--${k}`} style={`--passo:${360 / c.n}deg;--gira:${c.gira}deg`}>
+        {Array.from({ length: c.n }, (_, i) => (
+          <g class="fp" style={`--i:${i}`}>
+            <path d={petala(c.L, c.w, f.ponta)} fill={fill} fill-opacity={k ? '.34' : '.22'} stroke={traco} stroke-width="1.2" vector-effect="non-scaling-stroke" />
+            <path d={`M0 -5L0 ${(-c.L * 0.72).toFixed(1)}`} stroke={traco} stroke-width=".8" stroke-opacity=".6" vector-effect="non-scaling-stroke" fill="none" />
+          </g>
+        ))}
+      </g>
+    ))}
+    <g class="flor__miolo">
+      <circle r={especie === 'mandacaru' ? 13 : 8} fill={centro} fill-opacity=".9" />
+      {Array.from({ length: 7 }, (_, i) => {
+        const a = (i / 7) * Math.PI * 2;
+        return <circle cx={(Math.cos(a) * 15).toFixed(1)} cy={(Math.sin(a) * 15).toFixed(1)} r="1.8" fill={centro} />;
+      })}
+    </g>
+  </svg>
+)}

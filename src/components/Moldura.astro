@@ -1,0 +1,24 @@
+---
+// Moldura fixa: marca, WhatsApp, menu, som, rótulos verticais, indicador de seção.
+import { site, u, TOTAL_SECOES } from '../lib/site';
+import BotaoWhats from './BotaoWhats.astro';
+---
+<header class="moldura" data-moldura>
+  <a class="moldura__marca" href={u()} aria-label={`${site.identidade.nome} — ${site.interface.voltarInicio}`}>
+    <span class="moldura__nome">{site.identidade.nome}</span>
+    <span class="moldura__crp rotulo"><span class="moldura__prof">{site.identidade.profissao} · </span>{site.identidade.crp}</span>
+  </a>
+  <div class="moldura__acoes">
+    <BotaoWhats secao="moldura" variante="compacto" class="moldura__whats" />
+    <a class="moldura__menu rotulo" href="#navegacao" data-menu-abrir aria-controls="menu" aria-expanded="false">
+      <span class="menu__icone" aria-hidden="true"><i></i><i></i></span>
+      <span>{site.interface.menu}</span>
+    </a>
+  </div>
+</header>
+<p class="moldura__lado moldura__lado--esq rotulo" aria-hidden="true">{site.interface.rotuloEsquerda}</p>
+<p class="moldura__lado moldura__lado--dir rotulo" aria-hidden="true">{site.interface.rotuloDireita}</p>
+<p class="moldura__indicador rotulo" aria-hidden="true"><span data-indicador-num>01</span> / {String(TOTAL_SECOES).padStart(2, '0')} <span class="moldura__indicador-nome" data-indicador-nome>{site.hero.rotulo}</span></p>
+<aside class="whats-fixo" data-whats-fixo aria-label={site.cta.curto}>
+  <BotaoWhats secao="rodape-fixo" />
+</aside>

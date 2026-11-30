@@ -1,0 +1,26 @@
+---
+// Loading: fundo azul-noite, um botão de flor que se desenha conforme o contador sobe.
+// Em 100, as pétalas abrem e viram a máscara que revela o hero.
+// Só aparece com JavaScript, sem "reduzir movimento", e completo só na 1ª visita da sessão.
+import { site } from '../lib/site';
+const n = 6;
+const petala = 'M0 0C26 -12 31 -48 0 -72C-31 -48 -26 -12 0 0Z';
+---
+<div class="loader" aria-hidden="true">
+  <div class="loader__centro">
+    <svg class="loader__flor" viewBox="-100 -100 200 200" focusable="false" style="--abrir:0;--p:0">
+      <g class="loader__petalas">
+        {Array.from({ length: n }, (_, i) => (
+          <g class="lp" style={`--i:${i};--passo:${360 / n}deg`}>
+            <path class="lp__preench" d={petala} />
+            <path class="lp__traco" d={petala} pathLength="1" />
+          </g>
+        ))}
+      </g>
+      <path class="loader__haste" d="M0 6C-4 30 4 60 0 98" pathLength="1" />
+      <circle class="loader__miolo" r="7" />
+    </svg>
+    <p class="loader__respira">{site.interface.respira}</p>
+    <p class="loader__contador"><span data-contador>0</span></p>
+  </div>
+</div>

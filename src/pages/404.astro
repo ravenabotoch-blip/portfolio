@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import BotaoWhats from '../components/BotaoWhats.astro';
+import Flor from '../components/Flor.astro';
+import { site, u, enfase } from '../lib/site';
+const n = site.naoEncontrada;
+---
+<Base titulo={`${site.interface.naoEncontradaTitulo} — ${site.identidade.nome}`} semIndice caminho="404" classe="pagina-simples">
+  <header class="simples__topo">
+    <a class="moldura__marca" href={u()}>
+      <span class="moldura__nome">{site.identidade.nome}</span>
+      <span class="moldura__crp rotulo">{site.identidade.profissao} · {site.identidade.crp}</span>
+    </a>
+  </header>
+  <main id="conteudo" class="simples simples--404" tabindex="-1">
+    <Flor especie="ipe" caule abrir={0.25} class="simples__flor simples__flor--botao" />
+    <h1 class="display titulo" set:html={enfase(n.titulo)} />
+    <p>{n.texto}</p>
+    <p><a class="link" href={u()}>{site.interface.voltarInicio}</a></p>
+    <BotaoWhats secao="404" micro />
+  </main>
+  <footer class="simples__rodape">
+    <p><strong>{site.identidade.nome}</strong> — {site.identidade.profissao} — {site.identidade.crp}</p>
+  </footer>
+</Base>

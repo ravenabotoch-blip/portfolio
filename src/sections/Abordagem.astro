@@ -1,0 +1,22 @@
+---
+import { site, enfase } from '../lib/site';
+import Flor from '../components/Flor.astro';
+const a = site.abordagem;
+---
+<section id="abordagem" class="abordagem secao secao--papel" data-secao="05" data-nome={a.rotulo} data-cor="lavanda" aria-labelledby="abordagem-titulo">
+  <div class="abordagem__grade">
+    <p class="rotulo secao__rotulo"><span>05</span>{a.rotulo}</p>
+    <h2 id="abordagem-titulo" class="display titulo" data-linhas set:html={enfase(a.titulo)} />
+    <p class="abordagem__texto" data-linhas>{a.texto}</p>
+    <ol class="principios">
+      {a.principios.map((p, i) => (
+        <li class="principio">
+          <Flor especie={p.flor as any} caule video class="principio__flor" />
+          <span class="principio__num rotulo">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="principio__titulo">{p.titulo}</h3>
+          <p class="principio__texto">{p.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,76 @@
+---
+import { site, u, enfase, existe, googleMaps, rota } from '../lib/site';
+import BotaoWhats from '../components/BotaoWhats.astro';
+import Flor from '../components/Flor.astro';
+const o = site.onde;
+const principal = o.locais[0];
+const dadosMapa = JSON.stringify({ zoom: o.mapa.zoom, tiles: o.mapa.tiles, locais: o.locais.map((l) => ({ id: l.id, nome: l.nome, endereco: l.endereco, lat: l.lat, lng: l.lng, flor: l.flor })) });
+const temEstatico = existe('mapa/estatico.webp');
+const rotas = Object.fromEntries(o.locais.map((l) => [l.nome, rota(l.busca, l.lat, l.lng)]));
+const rotulo = site.interface.comoChegar;
+---
+<section id="onde" class="onde secao secao--papel" data-secao="08" data-nome={o.rotulo} data-cor="folha" aria-labelledby="onde-titulo">
+  <div class="onde__grade">
+    <header class="onde__topo">
+      <p class="rotulo secao__rotulo"><span>08</span>{o.rotulo}</p>
+      <h2 id="onde-titulo" class="display titulo" data-linhas set:html={enfase(o.titulo)} />
+    </header>
+    <div class="mapa" data-mapa={dadosMapa}>
+      {temEstatico ? (
+        <img class="mapa__estatico" src={u('mapa/estatico.webp')} alt={site.interface.mapaAlt.replace('{local}', principal.nome).replace('{endereco}', principal.endereco)} width="1200" height="900" loading="lazy" decoding="async" />
+      ) : (
+        <div class="mapa__estatico mapa__estatico--vazio" role="img" aria-label={`Mapa: ${principal.nome}, ${principal.endereco}, ${principal.cidade}.`}></div>
+      )}
+      <div class="mapa__gl" aria-hidden="true"></div>
+      {o.locais.map((l, i) => (
+        <div class="mapa__pino" data-pino={l.id} style={i ? 'display:none' : ''} aria-hidden="true">
+          <Flor especie={l.flor as any} class="mapa__flor" />
+        </div>
+      ))}
+      <button class="mapa__ativar rotulo" type="button" data-mapa-ativar data-ativo={site.interface.mapaAtivo} hidden>{site.interface.mapaAtivar}</button>
+      <p class="mapa__coord rotulo" aria-hidden="true">{Math.abs(principal.lat).toFixed(4)}° S · {Math.abs(principal.lng).toFixed(4)}° O</p>
+    </div>
+    <div class="onde__info">
+      {o.locais.map((l) => (
+        <article class="local">
+          <h3 class="local__nome">{l.nome}</h3>
+          <address class="local__end">{l.endereco}<br />{l.cidade}</address>
+          <p class="local__links">
+            <a class="link local__maps" href={rota(l.busca, l.lat, l.lng)} target="_blank" rel="noopener">{site.interface.comoChegar}</a>
+            <a class="link local__maps" href={googleMaps(l.busca)} target="_blank" rel="noopener">{site.interface.mapaAbrir}</a>
+          </p>
+        </article>
+      ))}
+      <p class="onde__publico">{o.publico}</p>
+      <p class="onde__modo rotulo"><span class="onde__ponto" aria-hidden="true"></span>{o.modalidades}</p>
+      <BotaoWhats rotulo={site.cta.presencial} mensagem={site.mensagens.presencial} secao="mapa:presencial" micro />
+    </div>
+    {o.atendeOnline && (
+      <aside class="online" aria-labelledby="online-titulo">
+        <Flor especie="jasmim" class="online__flor" abrir={1} />
+        <div>
+          <h3 id="online-titulo" class="online__titulo" set:html={enfase(o.online.titulo)} />
+          <p class="online__texto">{o.online.texto}</p>
+        </div>
+        <BotaoWhats rotulo={site.cta.online} mensagem={site.mensagens.online} secao="mapa:online" variante="contorno" />
+      </aside>
+    )}
+  </div>
+  <script is:inline define:vars={{ rotas, rotulo }}>
+    // ao tocar na flor do mapa, o balão ganha o botão "Como chegar" (rota no Google Maps)
+    (function () {
+      var gl = document.querySelector('.mapa__gl');
+      if (!gl || !window.MutationObserver) return;
+      new MutationObserver(function () {
+        var c = gl.querySelector('.maplibregl-popup-content');
+        if (!c || c.querySelector('.mapa__rota')) return;
+        var nome = (c.querySelector('strong') || {}).textContent || '';
+        var url = rotas[nome] || rotas[Object.keys(rotas)[0]];
+        var a = document.createElement('a');
+        a.className = 'mapa__rota'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = rotulo + ' \u2192';
+        c.appendChild(a);
+      }).observe(gl, { childList: true, subtree: true });
+    })();
+  </script>
+</section>

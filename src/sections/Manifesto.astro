@@ -1,0 +1,19 @@
+---
+import { site, u } from '../lib/site';
+const m = site.manifesto;
+const cores = ['lavanda', 'folha', 'petala'];
+---
+<section id="manifesto" class="manifesto secao secao--aberta" data-secao="02" data-nome={m.rotulo} data-cor="lavanda" aria-labelledby="manifesto-titulo">
+  <div class="manifesto__fixo">
+    <p class="rotulo secao__rotulo"><span>02</span>{m.rotulo}</p>
+    <h2 id="manifesto-titulo" class="display manifesto__texto">
+      {m.antes}{' '}{m.verbos.map((v, i) => (
+        <Fragment><span class="verbo" data-verbo={i} style={`--cor-verbo:var(--${cores[i]})`}><span class="verbo__txt">{v}</span></span>{m.conectores[i]}</Fragment>
+      ))}
+    </h2>
+    <ol class="manifesto__atos rotulo" aria-hidden="true">
+      {m.verbos.map((v, i) => <li data-ato={i} style={`--cor-verbo:var(--${cores[i]})`}><span>{['i', 'ii', 'iii'][i]}.</span> {v}</li>)}
+    </ol>
+    <img class="manifesto__estatica" src={u('ilustracoes/figura-pontilhada.svg')} alt="" aria-hidden="true" width="600" height="640" loading="lazy" decoding="async" />
+  </div>
+</section>

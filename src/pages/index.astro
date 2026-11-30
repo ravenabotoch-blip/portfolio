@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Loader from '../components/Loader.astro';
+import Moldura from '../components/Moldura.astro';
+import Menu from '../components/Menu.astro';
+import Cursor from '../components/Cursor.astro';
+import Hero from '../sections/Hero.astro';
+import Manifesto from '../sections/Manifesto.astro';
+import Sobre from '../sections/Sobre.astro';
+import Focos from '../sections/Focos.astro';
+import Abordagem from '../sections/Abordagem.astro';
+import ComoFunciona from '../sections/ComoFunciona.astro';
+import Formacao from '../sections/Formacao.astro';
+import Mapa from '../sections/Mapa.astro';
+import Duvidas from '../sections/Duvidas.astro';
+import Fechamento from '../sections/Fechamento.astro';
+---
+<Base jsonld classe="com-loader">
+  <Loader />
+  <div class="fundo" aria-hidden="true"><canvas class="gl" data-gl></canvas></div>
+  <Moldura />
+  <Menu />
+  <main id="conteudo" tabindex="-1">
+    <Hero />
+    <Manifesto />
+    <Sobre />
+    <Focos />
+    <Abordagem />
+    <ComoFunciona />
+    <Formacao />
+    <Mapa />
+    <Duvidas />
+    <Fechamento />
+  </main>
+  <Cursor />
+  <script>
+    import '../motion/main';
+  </script>
+</Base>

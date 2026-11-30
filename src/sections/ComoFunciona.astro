@@ -1,0 +1,27 @@
+---
+import { site, enfase } from '../lib/site';
+import BotaoWhats from '../components/BotaoWhats.astro';
+const c = site.comoFunciona;
+---
+<section id="como-funciona" class="como secao secao--papel" data-secao="06" data-nome={c.rotulo} data-cor="folha" aria-labelledby="como-titulo">
+  <div class="como__grade">
+    <header class="como__topo">
+      <p class="rotulo secao__rotulo"><span>06</span>{c.rotulo}</p>
+      <h2 id="como-titulo" class="display titulo" data-linhas set:html={enfase(c.titulo)} />
+      <BotaoWhats rotulo={site.cta.comoFunciona} mensagem={site.mensagens.comoFunciona} secao="como-funciona" micro />
+    </header>
+    <div class="como__passos" data-caule>
+      <svg class="caule" aria-hidden="true" focusable="false"><path class="caule__haste" /><g class="caule__folhas"></g></svg>
+      <ol class="passos">
+        {c.passos.map((p, i) => (
+          <li class="passo">
+            <span class="passo__no" aria-hidden="true"></span>
+            <span class="passo__num rotulo">{site.interface.passo} {String(i + 1).padStart(2, '0')}</span>
+            <h3 class="passo__titulo">{p.titulo}</h3>
+            <p class="passo__texto">{p.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

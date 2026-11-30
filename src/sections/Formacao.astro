@@ -1,0 +1,21 @@
+---
+import { site, enfase } from '../lib/site';
+const f = site.formacao;
+---
+<section id="formacao" class="formacao secao secao--papel" data-secao="07" data-nome={f.rotulo} data-cor="ceu" aria-labelledby="formacao-titulo">
+  <div class="formacao__grade">
+    <p class="rotulo secao__rotulo"><span>07</span>{f.rotulo}</p>
+    <h2 id="formacao-titulo" class="display titulo" data-linhas set:html={enfase(f.titulo)} />
+    <ol class="formacao__lista">
+      {f.itens.map((it) => (
+        <li class="curso" data-entra-scroll>
+          <span class={`curso__status rotulo ${it.situacao === site.interface.emAndamento ? 'curso__status--andamento' : ''}`}>
+            <span class="curso__broto" aria-hidden="true"></span>{it.situacao}
+          </span>
+          <span class="curso__nome">{it.curso}</span>
+          <span class="curso__inst">{it.instituicao}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

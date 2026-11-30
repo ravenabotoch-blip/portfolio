@@ -1,0 +1,346 @@
+{
+  "_leia": "Todo texto do site mora aqui. *palavra* vira itálico de destaque. Campos 'status' marcam o que ainda depende da Ravena: 'A CONFIRMAR' (dado que falta) ou 'RASCUNHO' (texto provisório).",
+  "meta": {
+    "titulo": "Ravena Otoch — Psicóloga em Fortaleza | TCC e Terapias Contextuais",
+    "descricao": "Ravena Otoch, psicóloga clínica (CRP 11/24997) em Fortaleza, CE. Terapia Cognitivo-Comportamental e Terapias Contextuais para adolescentes a partir de 12 anos, adultos e idosos, online e presencial.",
+    "url": "https://lucasdeoliveiracases.awesomic.app/ravena/",
+    "imagem": "og.png",
+    "imagemAlt": "Figura de partículas com a frase: Talvez esse seja o seu começo.",
+    "idioma": "pt-BR"
+  },
+  "identidade": {
+    "nome": "Ravena Otoch",
+    "profissao": "Psicóloga clínica",
+    "crp": "CRP 11/24997",
+    "cidade": "Fortaleza, CE"
+  },
+  "contato": {
+    "whatsapp": {
+      "numero": "5585991436581",
+      "exibicao": "(85) 9 9143-6581"
+    },
+    "instagram": {
+      "usuario": "@psi.ravenaotoch",
+      "url": "https://www.instagram.com/psi.ravenaotoch/"
+    },
+    "email": "psi.ravenaotoch@gmail.com"
+  },
+  "mensagens": {
+    "padrao": "Oi, Ravena! Vi o seu site e gostaria de saber mais sobre a terapia com você.",
+    "foco": "Oi, Ravena! Vi o seu site e gostaria de conversar sobre {foco}.",
+    "comoFunciona": "Oi, Ravena! Gostaria de agendar uma primeira conversa.",
+    "presencial": "Oi, Ravena! Gostaria de agendar um atendimento presencial.",
+    "online": "Oi, Ravena! Gostaria de agendar um atendimento online.",
+    "fechamento": "Oi, Ravena! Acho que esse é o meu começo. Podemos conversar?"
+  },
+  "cta": {
+    "principal": "Conversar no WhatsApp",
+    "curto": "WhatsApp",
+    "foco": "Quero falar sobre isso",
+    "comoFunciona": "Mandar mensagem",
+    "presencial": "Agendar presencial",
+    "online": "Agendar online",
+    "microtexto": "Sem formulário. É só mandar uma mensagem."
+  },
+  "interface": {
+    "pular": "Pular para o conteúdo",
+    "respira": "Respira.",
+    "menu": "Menu",
+    "fechar": "Fechar",
+    "som": "Som",
+    "somLigado": "Som ligado",
+    "somDesligado": "Som desligado",
+    "role": "Role com calma",
+    "focosDica": "Toque em um + para ler",
+    "mapaAtivar": "Toque para mover o mapa",
+    "mapaAbrir": "Abrir no Google Maps",
+    "voltarInicio": "Voltar ao início",
+    "emAndamento": "Em andamento",
+    "rotuloEsquerda": "Psicologia clínica — Fortaleza, CE",
+    "rotuloDireita": "Se escutar · Se compreender · Cuidar de si",
+    "mapaAtivo": "Mapa ativo — toque fora para soltar",
+    "mapaAlt": "Mapa do Centro de Fortaleza com o {local} marcado na {endereco}.",
+    "passo": "Passo",
+    "abreWhats": "(abre o WhatsApp)",
+    "instagram": "Instagram",
+    "email": "E-mail",
+    "whatsapp": "WhatsApp",
+    "navSecoes": "Seções do site",
+    "fotoPendente": "Foto da Ravena",
+    "privacidadeDescricao": "Como este site trata a sua privacidade: sem formulário, sem cookies de rastreamento, contato só pelo WhatsApp.",
+    "naoEncontradaTitulo": "Página não encontrada",
+    "comoChegar": "Como chegar"
+  },
+  "menu": [
+    {
+      "rotulo": "Sobre",
+      "ancora": "sobre"
+    },
+    {
+      "rotulo": "Focos",
+      "ancora": "focos"
+    },
+    {
+      "rotulo": "Como funciona",
+      "ancora": "como-funciona"
+    },
+    {
+      "rotulo": "Onde atendo",
+      "ancora": "onde"
+    },
+    {
+      "rotulo": "Dúvidas",
+      "ancora": "duvidas"
+    }
+  ],
+  "hero": {
+    "rotulo": "Início",
+    "titulo": "Talvez esse seja o seu *começo.*"
+  },
+  "manifesto": {
+    "rotulo": "Manifesto",
+    "antes": "Um espaço para você",
+    "verbos": [
+      "se escutar",
+      "se compreender",
+      "cuidar de si"
+    ],
+    "conectores": [
+      ", ",
+      " e ",
+      "."
+    ]
+  },
+  "sobre": {
+    "rotulo": "Sobre",
+    "saudacao": "Oi! Eu sou a *Ravena!*",
+    "bio": [
+      "Sou psicóloga clínica CRP 11/24997, atuando com a Terapia Cognitivo-Comportamental (TCC) e as Terapias Contextuais, e uma entusiasta da psicologia baseada em evidências científicas.",
+      "Desde muito nova, sempre gostei de estudar, compreender como as coisas acontecem e, principalmente, conhecer pessoas e suas histórias. Foi assim que encontrei na Psicologia um caminho que fazia sentido para mim.",
+      "Gosto de construir, junto com cada pessoa, caminhos possíveis, respeitando sua história, seu tempo e aquilo que faz sentido para ela. Acredito que a terapia deve ser um espaço de acolhimento, autonomia e crescimento."
+    ],
+    "bioPessoal": "Fora do consultório, encontro felicidade nas coisas simples: ler, desenhar, pintar, ouvir música, estar com quem amo e aproveitar a companhia do meu gatinho, Thor :)",
+    "fotoAlt": "Ravena Otoch sentada em uma cadeira de madeira, de camisa rosa e óculos, sorrindo com a mão apoiada no queixo, diante de uma parede de madeira ripada."
+  },
+  "focos": {
+    "rotulo": "Principais focos",
+    "titulo": "Principais *focos*",
+    "status": "RASCUNHO das descrições",
+    "itens": [
+      {
+        "nome": "Ansiedade",
+        "descricao": "Entender o que dispara a preocupação e aprender formas de atravessá-la com mais calma.",
+        "marcador": {
+          "x": 0.29,
+          "y": 0.35,
+          "lado": "dir"
+        }
+      },
+      {
+        "nome": "Regulação emocional",
+        "descricao": "Reconhecer, nomear e lidar com o que você sente, sem brigar com as emoções.",
+        "marcador": {
+          "x": 0.42,
+          "y": 0.18,
+          "lado": "esq"
+        }
+      },
+      {
+        "nome": "Reestruturação cognitiva",
+        "descricao": "Olhar para os pensamentos que se repetem e construir leituras mais justas de si e do mundo.",
+        "marcador": {
+          "x": 0.6,
+          "y": 0.15,
+          "lado": "dir"
+        }
+      },
+      {
+        "nome": "Autoestima",
+        "descricao": "Rever a forma como você se enxerga e se trata.",
+        "marcador": {
+          "x": 0.73,
+          "y": 0.32,
+          "lado": "dir"
+        }
+      },
+      {
+        "nome": "Relacionamentos",
+        "descricao": "Cuidar dos vínculos, dos limites e da forma de se comunicar.",
+        "marcador": {
+          "x": 0.2,
+          "y": 0.52,
+          "lado": "dir"
+        }
+      },
+      {
+        "nome": "Habilidades sociais",
+        "descricao": "Ganhar segurança para se expressar, pedir, recusar e se aproximar das pessoas.",
+        "marcador": {
+          "x": 0.81,
+          "y": 0.5,
+          "lado": "esq"
+        }
+      },
+      {
+        "nome": "Traumas",
+        "descricao": "Um espaço seguro para cuidar, no seu tempo, do que ainda dói.",
+        "marcador": {
+          "x": 0.5,
+          "y": 0.44,
+          "lado": "esq"
+        }
+      }
+    ],
+    "_marcadores": "x e y: posição do '+' na árvore (fração de 0 a 1 do desenho 1600x900). lado: de que lado do '+' fica o nome (dir/esq). Ao trocar arvore.svg pelo final, ajuste só estes números."
+  },
+  "abordagem": {
+    "rotulo": "Abordagem",
+    "status": "RASCUNHO",
+    "titulo": "Ciência com *acolhimento.*",
+    "texto": "A Terapia Cognitivo-Comportamental ajuda a entender como pensamentos, emoções e comportamentos se influenciam. As Terapias Contextuais ampliam esse olhar: em vez de lutar contra o que você sente, a gente aprende a abrir espaço para isso e a caminhar na direção do que importa para você.",
+    "principios": [
+      {
+        "titulo": "Baseada em evidências",
+        "texto": "práticas estudadas e atualizadas.",
+        "flor": "jasmim"
+      },
+      {
+        "titulo": "No seu tempo",
+        "texto": "sua história e seu ritmo conduzem o processo.",
+        "flor": "ipe"
+      },
+      {
+        "titulo": "Construída a dois",
+        "texto": "os caminhos são decididos junto com você.",
+        "flor": "hortensia"
+      }
+    ]
+  },
+  "comoFunciona": {
+    "rotulo": "Como funciona",
+    "titulo": "Como *funciona*",
+    "passos": [
+      {
+        "titulo": "Você manda uma mensagem.",
+        "texto": "Sem formulário. É só chamar no WhatsApp."
+      },
+      {
+        "titulo": "Conversamos brevemente.",
+        "texto": "Para entender o que você procura e tirar dúvidas."
+      },
+      {
+        "titulo": "Agendamos a primeira sessão.",
+        "texto": "No dia, horário e formato que funcionarem para você."
+      }
+    ]
+  },
+  "formacao": {
+    "rotulo": "Formação",
+    "titulo": "*Formação*",
+    "itens": [
+      {
+        "curso": "Especialização em Terapia Cognitivo-Comportamental",
+        "instituicao": "Instituto Líbano",
+        "situacao": "Em andamento"
+      },
+      {
+        "curso": "Especialização em Neurociências e Comportamento",
+        "instituicao": "PUC-RS",
+        "situacao": "Em andamento"
+      },
+      {
+        "curso": "Graduação em Psicologia",
+        "instituicao": "Universidade Christus",
+        "situacao": "2025"
+      }
+    ]
+  },
+  "onde": {
+    "rotulo": "Onde atendo",
+    "titulo": "Onde *atendo*",
+    "publico": "Atendo adolescentes a partir de 12 anos, adultos e idosos.",
+    "modalidades": "Online e presencial",
+    "atendeOnline": true,
+    "online": {
+      "titulo": "E de onde você *estiver*",
+      "texto": "Atendimento online por videochamada, para você participar de onde estiver.",
+      "status": "RASCUNHO"
+    },
+    "mapa": {
+      "zoom": 15,
+      "estilo": "openfreemap",
+      "tiles": "https://tiles.openfreemap.org/planet"
+    },
+    "locais": [
+      {
+        "id": "humanize",
+        "nome": "Espaço Humanize",
+        "endereco": "Rua Pinto Madeira, 437, Centro",
+        "cidade": "Fortaleza, CE",
+        "lat": -3.7310259,
+        "lng": -38.5211763,
+        "coordenadas": "A CONFIRMAR — geocodificadas pelo OpenStreetMap (nó 'Rua Pinto Madeira, 437, Centro'); conferir a posição do marcador com a Ravena",
+        "busca": "Espaço Humanize, Rua Pinto Madeira, 437, Fortaleza",
+        "flor": "ipe"
+      }
+    ]
+  },
+  "duvidas": {
+    "rotulo": "Dúvidas",
+    "titulo": "*Dúvidas*",
+    "status": "RASCUNHO das respostas",
+    "itens": [
+      {
+        "pergunta": "O atendimento é online ou presencial?",
+        "resposta": "Os dois. Online, por videochamada, ou presencialmente no Espaço Humanize, no Centro de Fortaleza."
+      },
+      {
+        "pergunta": "Tudo o que eu falar é sigiloso?",
+        "resposta": "Sim. O sigilo é um dever ético da Psicologia e a base do nosso trabalho."
+      },
+      {
+        "pergunta": "Como é a primeira sessão?",
+        "resposta": "É um momento para nos conhecermos: você conta o que te trouxe e eu explico como trabalho."
+      },
+      {
+        "pergunta": "Quanto tempo dura cada sessão?",
+        "resposta": "Cerca de 50 minutos.",
+        "status": "A CONFIRMAR"
+      },
+      {
+        "pergunta": "Quanto tempo dura o processo?",
+        "resposta": "Varia de pessoa para pessoa. Vamos acompanhando juntos, sessão a sessão."
+      }
+    ]
+  },
+  "fechamento": {
+    "rotulo": "Contato",
+    "linhas": [
+      "Entre em contato comigo.",
+      "*Você* merece esse espaço."
+    ],
+    "crise": "Este site não é um canal de emergência. Em crise, ligue 188 (CVV).",
+    "privacidade": "Privacidade"
+  },
+  "privacidade": {
+    "status": "RASCUNHO",
+    "titulo": "*Privacidade*",
+    "paragrafos": [
+      "Este site não tem formulário e não usa cookies de rastreamento. Ele existe para apresentar o meu trabalho e facilitar o primeiro contato.",
+      "O contato acontece pelo WhatsApp. Ao tocar em um botão, o aplicativo abre com uma mensagem pronta, que você pode mudar ou apagar antes de enviar. A conversa segue as regras de privacidade do próprio WhatsApp.",
+      "O que você me contar é tratado com sigilo profissional, como determina o Código de Ética da Psicologia.",
+      "Para entender como o site é usado, posso contar visitas e cliques nos botões de forma anônima, sem cookies e sem identificar quem visita.",
+      "O mapa de atendimento é carregado do serviço OpenFreeMap, a partir de dados do OpenStreetMap, só quando você chega a essa parte da página.",
+      "Dúvidas sobre privacidade? Escreva para psi.ravenaotoch@gmail.com."
+    ]
+  },
+  "naoEncontrada": {
+    "titulo": "Esta página *não existe.*",
+    "texto": "Mas talvez o seu começo esteja logo ali."
+  },
+  "metricas": {
+    "_nota": "Ferramenta sem cookies. Preencha 'plausibleDomain' (ex.: lucasdeoliveiracases.awesomic.app) para ligar o Plausible. O evento enviado é 'whatsapp_click' com a seção de origem.",
+    "plausibleDomain": "",
+    "plausibleScript": "https://plausible.io/js/script.manual.js"
+  }
+}

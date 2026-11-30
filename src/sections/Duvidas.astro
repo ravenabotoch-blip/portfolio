@@ -1,0 +1,24 @@
+---
+import { site, enfase } from '../lib/site';
+const d = site.duvidas;
+---
+<section id="duvidas" class="duvidas secao secao--papel" data-secao="09" data-nome={d.rotulo} data-cor="petala" aria-labelledby="duvidas-titulo">
+  <div class="duvidas__grade">
+    <header>
+      <p class="rotulo secao__rotulo"><span>09</span>{d.rotulo}</p>
+      <h2 id="duvidas-titulo" class="display titulo" data-linhas set:html={enfase(d.titulo)} />
+    </header>
+    <div class="sanfona">
+      {d.itens.map((it, i) => (
+        <details class="pergunta" data-pergunta>
+          <summary>
+            <span class="pergunta__num rotulo">{String(i + 1).padStart(2, '0')}</span>
+            <span class="pergunta__txt">{it.pergunta}</span>
+            <span class="pergunta__mais" aria-hidden="true"></span>
+          </summary>
+          <div class="pergunta__resp"><p>{it.resposta}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

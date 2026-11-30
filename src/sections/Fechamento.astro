@@ -1,0 +1,53 @@
+---
+import { site, u, enfase, existe } from '../lib/site';
+import BotaoWhats from '../components/BotaoWhats.astro';
+import Flor from '../components/Flor.astro';
+const f = site.fechamento;
+const temVideo = existe('videos/amanhecer.mp4');
+const temWebm = existe('videos/amanhecer.webm');
+const jardim = [
+  { e: 'ipe', x: 4, s: 1.0, h: 0 }, { e: 'jasmim', x: 13, s: 0.8, h: 1 }, { e: 'hortensia', x: 21, s: 1.15, h: 0 },
+  { e: 'margarida', x: 30, s: 0.75, h: 1 }, { e: 'mandacaru', x: 70, s: 0.95, h: 0 }, { e: 'ipe', x: 79, s: 0.8, h: 1 },
+  { e: 'jasmim', x: 87, s: 1.1, h: 0 }, { e: 'hortensia', x: 95, s: 0.85, h: 1 },
+] as const;
+---
+<section id="contato" class="fechamento secao secao--aberta" data-secao="10" data-nome={f.rotulo} data-cor="alvorada" data-tema="noite" aria-labelledby="fechamento-titulo">
+  <div class="fechamento__ceu" aria-hidden="true">
+    {temVideo && (
+      <video class="fechamento__video" muted loop playsinline preload="none" data-video-amanhecer poster={existe('videos/amanhecer.jpg') ? u('videos/amanhecer.jpg') : undefined}>
+        {temWebm && <source src={u('videos/amanhecer.webm')} type="video/webm" />}
+        <source src={u('videos/amanhecer.mp4')} type="video/mp4" />
+      </video>
+    )}
+    <div class="sol"></div>
+  </div>
+  <div class="fechamento__grade">
+    <p class="rotulo secao__rotulo"><span>10</span>{f.rotulo}</p>
+    <h2 id="fechamento-titulo" class="display fechamento__titulo">
+      {f.linhas.map((l) => <span class="fechamento__linha" set:html={enfase(l)} />)}
+    </h2>
+    <div class="fechamento__cta">
+      <BotaoWhats mensagem={site.mensagens.fechamento} secao="fechamento" micro />
+    </div>
+    <ul class="fechamento__links">
+      <li><a class="link" href={site.contato.instagram.url} target="_blank" rel="noopener">{site.interface.instagram} <span class="fechamento__sub">{site.contato.instagram.usuario}</span></a></li>
+      <li><a class="link" href={`mailto:${site.contato.email}`}>{site.interface.email} <span class="fechamento__sub">{site.contato.email}</span></a></li>
+      <li><a class="link" href={`https://wa.me/${site.contato.whatsapp.numero}`} target="_blank" rel="noopener" data-whats="fechamento:numero">{site.interface.whatsapp} <span class="fechamento__sub">{site.contato.whatsapp.exibicao}</span></a></li>
+    </ul>
+  </div>
+  <div class="jardim" aria-hidden="true">
+    {jardim.map((j, i) => (
+      <Flor especie={j.e} caule class={`jardim__flor jardim__flor--${j.h ? 'baixa' : 'alta'}`} style={`--x:${j.x}%;--s:${j.s};--d:${i}`} />
+    ))}
+  </div>
+  <footer class="rodape" id="rodape">
+    <nav class="rodape__nav" id="navegacao" aria-label={site.interface.navSecoes}>
+      <ul>
+        {site.menu.map((m) => <li><a class="link" href={`${u()}#${m.ancora}`}>{m.rotulo}</a></li>)}
+        <li><a class="link" href={u('privacidade/')}>{f.privacidade}</a></li>
+      </ul>
+    </nav>
+    <p class="rodape__id"><strong>{site.identidade.nome}</strong> — {site.identidade.profissao} — {site.identidade.crp}</p>
+    <p class="rodape__crise">{f.crise.split('188')[0]}<a href="tel:188">188</a>{f.crise.split('188')[1]}</p>
+  </footer>
+</section>

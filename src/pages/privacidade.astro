@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import BotaoWhats from '../components/BotaoWhats.astro';
+import Flor from '../components/Flor.astro';
+import { site, u, enfase } from '../lib/site';
+const p = site.privacidade;
+---
+<Base titulo={`Privacidade — ${site.identidade.nome}`} descricao={site.interface.privacidadeDescricao} caminho="privacidade/" classe="pagina-simples">
+  <header class="simples__topo">
+    <a class="moldura__marca" href={u()}>
+      <span class="moldura__nome">{site.identidade.nome}</span>
+      <span class="moldura__crp rotulo">{site.identidade.profissao} · {site.identidade.crp}</span>
+    </a>
+    <a class="link rotulo" href={u()}>{site.interface.voltarInicio}</a>
+  </header>
+  <main id="conteudo" class="simples" tabindex="-1">
+    <Flor especie="jasmim" caule abrir={1} class="simples__flor" />
+    <h1 class="display titulo" set:html={enfase(p.titulo)} />
+    {p.paragrafos.map((t) => <p>{t}</p>)}
+    <BotaoWhats secao="privacidade" micro />
+  </main>
+  <footer class="simples__rodape">
+    <p><strong>{site.identidade.nome}</strong> — {site.identidade.profissao} — {site.identidade.crp}</p>
+    <p>{site.fechamento.crise.split('188')[0]}<a href="tel:188">188</a>{site.fechamento.crise.split('188')[1]}</p>
+  </footer>
+</Base>

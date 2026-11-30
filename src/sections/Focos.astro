@@ -1,0 +1,45 @@
+---
+// Os sete focos existem como lista de botões em HTML; a árvore é camada visual por cima.
+import { site, u, enfase, msgFoco } from '../lib/site';
+import BotaoWhats from '../components/BotaoWhats.astro';
+import Flor from '../components/Flor.astro';
+const f = site.focos;
+const especies = ['ipe', 'jasmim', 'hortensia', 'margarida', 'ipe', 'jasmim', 'hortensia'] as const;
+---
+<section id="focos" class="focos secao secao--papel" data-secao="04" data-nome={f.rotulo} data-cor="folha" aria-labelledby="focos-titulo">
+  <div class="focos__fixo">
+    <header class="focos__topo">
+      <p class="rotulo secao__rotulo"><span>04</span>{f.rotulo}</p>
+      <h2 id="focos-titulo" class="display titulo" data-linhas set:html={enfase(f.titulo)} />
+      <p class="focos__dica rotulo" aria-hidden="true"><span class="focos__dica-mais"></span>{site.interface.focosDica}</p>
+    </header>
+    <div class="focos__palco" data-focos>
+      <div class="focos__arvore" data-arvore={u('ilustracoes/arvore.svg')} aria-hidden="true">
+        <img src={u('ilustracoes/arvore.svg')} alt="" width="1600" height="900" loading="lazy" decoding="async" />
+        {f.itens.map((item, i) => (
+          <span class="marcador" style={`--x:${item.marcador.x};--y:${item.marcador.y};--i:${i}`} data-marcador={i}>
+            <Flor especie={especies[i]} class="marcador__flor" />
+            <span class="marcador__cruz"></span>
+          </span>
+        ))}
+      </div>
+      <ol class="focos__lista">
+        {f.itens.map((item, i) => (
+          <li class="foco" style={`--x:${item.marcador.x};--y:${item.marcador.y};--i:${i}`} data-lado={(item.marcador as any).lado ?? (item.marcador.x > 0.55 ? 'esq' : 'dir')} data-alto={item.marcador.y < 0.48 ? '1' : '0'}>
+            <button class="foco__botao" type="button" aria-expanded="false" aria-controls={`foco-${i}`} id={`foco-botao-${i}`} data-foco={i}>
+              <span class="foco__mais" aria-hidden="true">
+                <Flor especie={especies[i]} class="foco__flor" />
+                <span class="foco__cruz"></span>
+              </span>
+              <span class="foco__nome">{item.nome}</span>
+            </button>
+            <div class="foco__painel" id={`foco-${i}`} role="region" aria-labelledby={`foco-botao-${i}`}>
+              <p class="foco__desc">{item.descricao}</p>
+              <BotaoWhats rotulo={site.cta.foco} mensagem={msgFoco(item.nome)} secao={`focos:${item.nome}`} variante="compacto" />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

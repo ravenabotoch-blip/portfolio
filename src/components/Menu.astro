@@ -1,0 +1,30 @@
+---
+// Menu em tela cheia. Abre com a mesma máscara de pétala do loading.
+import { site, u } from '../lib/site';
+import BotaoWhats from './BotaoWhats.astro';
+import Flor from './Flor.astro';
+---
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label={site.interface.menu} hidden data-menu>
+  <div class="menu__conteudo">
+    <button class="menu__fechar rotulo" type="button" data-menu-fechar>
+      <span>{site.interface.fechar}</span><span class="menu__x" aria-hidden="true"></span>
+    </button>
+    <nav class="menu__nav" aria-label={site.interface.navSecoes}>
+      <ol>
+        {site.menu.map((m, i) => (
+          <li style={`--i:${i}`}>
+            <a href={`${u()}#${m.ancora}`} data-ancora={m.ancora}>
+              <span class="menu__num rotulo">{String(i + 1).padStart(2, '0')}</span>
+              <span class="menu__rotulo">{m.rotulo}</span>
+              <Flor especie={(['ipe', 'jasmim', 'hortensia', 'margarida', 'mandacaru'] as const)[i % 5]} class="menu__flor" />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <div class="menu__pe">
+      <BotaoWhats secao="menu" micro variante="principal" />
+      <p class="menu__id rotulo">{site.identidade.nome} · {site.identidade.profissao} · {site.identidade.crp}</p>
+    </div>
+  </div>
+</div>

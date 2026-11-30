@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import { site, u, semEnfase, existe } from '../lib/site';
+interface Props { titulo?: string; descricao?: string; caminho?: string; semIndice?: boolean; jsonld?: boolean; classe?: string }
+const { titulo = site.meta.titulo, descricao = site.meta.descricao, caminho = '', semIndice = false, jsonld = false, classe = '' } = Astro.props;
+const url = site.meta.url + caminho;
+const og = existe('og.png') ? site.meta.url + 'og.png' : null;
+const textura = existe('texturas/papel.avif') ? u('texturas/papel.avif') : u('texturas/grao.png');
+const fontes = `
+@font-face{font-family:'Fraunces';src:url('${u('fontes/fraunces-opsz.woff2')}') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('${u('fontes/fraunces-opsz-italic.woff2')}') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Geist';src:url('${u('fontes/geist.woff2')}') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url('${u('fontes/geist-mono.woff2')}') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+:root{--textura:url('${textura}')}`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person', '@id': `${site.meta.url}#ravena`, name: site.identidade.nome, jobTitle: site.identidade.profissao,
+      identifier: { '@type': 'PropertyValue', propertyID: 'CRP', value: site.identidade.crp.replace('CRP ', '') },
+      email: `mailto:${site.contato.email}`, telephone: `+${site.contato.whatsapp.numero}`,
+      sameAs: [site.contato.instagram.url], knowsAbout: site.focos.itens.map((f) => f.nome),
+      alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidade Christus' },
+    },
+    {
+      '@type': ['ProfessionalService', 'LocalBusiness'], '@id': `${site.meta.url}#consultorio`,
+      name: `${site.identidade.nome} — ${site.identidade.profissao}`, description: site.meta.descricao, url: site.meta.url,
+      image: og ?? undefined, telephone: `+${site.contato.whatsapp.numero}`, email: site.contato.email,
+      employee: { '@id': `${site.meta.url}#ravena` },
+      address: site.onde.locais.map((l) => ({ '@type': 'PostalAddress', name: l.nome, streetAddress: l.endereco.split(', Centro')[0], addressLocality: 'Fortaleza', addressRegion: 'CE', addressCountry: 'BR' }))[0],
+      geo: { '@type': 'GeoCoordinates', latitude: site.onde.locais[0].lat, longitude: site.onde.locais[0].lng },
+      areaServed: [{ '@type': 'City', name: 'Fortaleza' }, { '@type': 'Country', name: 'Brasil' }],
+      availableChannel: [
+        { '@type': 'ServiceChannel', name: 'Atendimento online por videochamada', availableLanguage: 'pt-BR' },
+        { '@type': 'ServiceChannel', name: `Atendimento presencial — ${site.onde.locais[0].nome}`, serviceLocation: { '@type': 'Place', name: site.onde.locais[0].nome } },
+      ],
+      knowsLanguage: 'pt-BR',
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="pt-BR" class={classe}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={url} />
+    {semIndice && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#F5F1EA" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href={u('favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={url} />
+    {og && <meta property="og:image" content={og} />}
+    {og && <meta property="og:image:width" content="1200" />}
+    {og && <meta property="og:image:height" content="630" />}
+    {og && <meta property="og:image:alt" content={site.meta.imagemAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={u('fontes/fraunces-opsz.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={u('fontes/geist.woff2')} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontes}></style>
+    <script is:inline>
+      // decide cedo: JS ligado, movimento reduzido e se o loading completo aparece (1ª visita da sessão)
+      (function () {
+        var d = document.documentElement, rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        d.classList.add('js');
+        if (rm) { d.classList.add('reduzido'); return; }
+        var visto = false;
+        try { visto = sessionStorage.getItem('ravena:visita') === '1'; sessionStorage.setItem('ravena:visita', '1'); } catch (e) {}
+        if (d.classList.contains('com-loader')) d.classList.add(visto ? 'loader-curto' : 'loader-completo');
+        // segurança: o loading nunca passa de 3 s, mesmo se o JS principal falhar
+        setTimeout(function () { d.classList.add('loader-fim'); }, 3200);
+      })();
+    </script>
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    {site.metricas.plausibleDomain && (
+      <script is:inline defer data-domain={site.metricas.plausibleDomain} src={site.metricas.plausibleScript}></script>
+    )}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">{site.interface.pular}</a>
+    <slot />
+  </body>
+</html>

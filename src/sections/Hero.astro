@@ -1,0 +1,22 @@
+---
+import { site, enfase } from '../lib/site';
+import BotaoWhats from '../components/BotaoWhats.astro';
+---
+<section id="inicio" class="hero secao secao--aberta" data-secao="01" data-nome={site.hero.rotulo} data-cor="ceu" aria-labelledby="hero-titulo">
+  <div class="hero__ceu" aria-hidden="true"></div>
+  <div class="hero__grade">
+    <h1 id="hero-titulo" class="display hero__titulo" data-titulo-hero set:html={enfase(site.hero.titulo)} />
+    <div class="hero__pe">
+      <p class="hero__assinatura" data-entra>
+        <strong>{site.identidade.nome}</strong>, {site.identidade.profissao.toLocaleLowerCase('pt-BR')}
+        <span class="hero__crp">{site.identidade.crp}</span>
+      </p>
+      <div data-entra><BotaoWhats secao="hero" micro /></div>
+      <a class="hero__insta link" href={site.contato.instagram.url} target="_blank" rel="noopener" data-entra>{site.contato.instagram.usuario}</a>
+    </div>
+    <a class="hero__role rotulo" href="#manifesto" data-entra>
+      <span>{site.interface.role}</span>
+      <svg viewBox="0 0 12 40" aria-hidden="true" focusable="false"><path d="M6 0V38M1 33l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1" /></svg>
+    </a>
+  </div>
+</section>
